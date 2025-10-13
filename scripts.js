@@ -30,13 +30,8 @@ function getNextId(taskArray) {
 // Function to add new tasks
 function addNewTasks(maxTasksToAdd = 3) {
   for (let i = 0; i < maxTasksToAdd; i++) {
-      if (initialTasks.length >= 6) { 
-        alert("There are enough tasks on your board, please check them in the console.");
-        break;
-      }
 
       let title = prompt(`Enter title for Task ${i + 1}:`);
-      if (!title) break;
       
       let description = prompt(`Enter description for Task ${i + 1}:`);
       
@@ -56,19 +51,21 @@ function addNewTasks(maxTasksToAdd = 3) {
       initialTasks.push({ id, title, description, status });
 
   }
+
+  if (initialTasks.length >= 6) { 
+        alert("There are enough tasks on your board, please check them in the console.");
+      }
 };
 
 // Function to log all tasks
 function showAllTasks(taskArray) {
-    console.log("All Tasks: ")
-    console.log(initialTasks);
+    console.log("All Tasks: ", initialTasks)
 };
 
 // Function to filter and log completed tasks
 function showCompletedTasks(taskArray) {
-    console.log("Completed Tasks: " )
     const completed = taskArray.filter(initialTasks => initialTasks.status.toLowerCase() === "done");
-    console.log(completed)
+    console.log("Completed Tasks: ", completed)
     if (completed.length === 0) console.log("No completed tasks found.");
 };
 
