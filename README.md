@@ -37,3 +37,12 @@ This project involves creating a **simple task management system** where users c
 A **structured and limited task management system** that enables users to add, review, and filter tasks efficiently while ensuring **clean, well-documented, and maintainable code.**
 
 **Console Log of all and completed tasks**
+
+## Project Setup Instructions
+
+  1. Clone your starter project folder (or create a new repo)
+  2. Build your site using HTML, CSS and JavaScript
+  3. Test it on different screen sizes
+  4. Inputs the required data
+  5. Check the prints on the console if are correct
+  4. Use Git to track your progress with frequent commits
