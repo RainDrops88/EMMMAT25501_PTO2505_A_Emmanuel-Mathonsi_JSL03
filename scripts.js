@@ -71,3 +71,9 @@ function showCompletedTasks(taskArray) {
     console.log(completed)
     if (completed.length === 0) console.log("No completed tasks found.");
 };
+
+// Calling the functions to Run the program
+addNewTasks();      // Allow user to add up to 3 new tasks
+showAllTasks(initialTasks);    // Log all tasks
+showCompletedTasks(initialTasks); // Log only completed tasks
+
