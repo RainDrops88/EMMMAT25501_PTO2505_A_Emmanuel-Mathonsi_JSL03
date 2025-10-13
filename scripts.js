@@ -20,3 +20,40 @@ const initialTasks = [
     status: "done",
   },
 ];
+
+// Function to get the next unique ID
+function getNextId(taskArray) {
+    if (taskArray.length === 0) return 1;
+    return taskArray[taskArray.length - 1].id + 1;
+};
+
+// Function to add new tasks
+function addNewTasks(maxTasksToAdd = 3) {
+  for (let i = 0; i < maxTasksToAdd; i++) {
+      if (initialTasks.length >= 6) { 
+        alert("There are enough tasks on your board, please check them in the console.");
+        break;
+      }
+
+      let title = prompt(`Enter title for Task ${i + 1}:`);
+      if (!title) break;
+      
+      let description = prompt(`Enter description for Task ${i + 1}:`);
+      
+      let status = prompt(`Enter status for Task ${i + 1} (e.g., "done", "doing", "todo"):`);
+      while (
+        status !== "todo" &&
+        status !== "doing" &&
+        status !== "done"
+      ) {
+        alert("Invalid status. Please enter 'todo', 'doing', or 'done'.");
+        status = prompt(
+          `Enter task ${i + 1} status (todo, doing, done):`
+        ).toLowerCase();
+      }
+      let id = getNextId(initialTasks);
+
+      initialTasks.push({ id, title, description, status });
+
+  }
+}
