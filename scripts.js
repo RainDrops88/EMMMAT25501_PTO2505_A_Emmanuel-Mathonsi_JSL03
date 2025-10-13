@@ -56,4 +56,18 @@ function addNewTasks(maxTasksToAdd = 3) {
       initialTasks.push({ id, title, description, status });
 
   }
-}
+};
+
+// Function to log all tasks
+function showAllTasks(taskArray) {
+    console.log("All Tasks: ")
+    console.log(initialTasks);
+};
+
+// Function to filter and log completed tasks
+function showCompletedTasks(taskArray) {
+    console.log("Completed Tasks: " )
+    const completed = taskArray.filter(initialTasks => initialTasks.status.toLowerCase() === "done");
+    console.log(completed)
+    if (completed.length === 0) console.log("No completed tasks found.");
+};
